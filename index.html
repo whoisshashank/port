@@ -1,412 +1,127 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f0e8">
-  <title>Engineering Projects — Shashank Srivastava</title>
-  <meta name="description" content="Selected computer vision, 3D and interactive engineering projects.">
+  <meta name="theme-color" content="#080808">
+  <title>Shashank Srivastava</title>
+  <meta name="description" content="Computer vision, 3D systems and moving-image work by Shashank Srivastava.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f4f0e8;
-      --ink: #20211e;
-      --muted: #77766f;
-      --line: #d8d3c9;
+      color-scheme: dark;
+      --paper: #000;
+      --ink: #f4f0e8;
+      --muted: #a5a29b;
+      --line: #ffffff30;
       --red: #e34d32;
-      --green: #314d3e;
-      --copy: #55564f;
+      --copy: #a5a29b;
       --mono: "DM Mono", monospace;
       --sans: "DM Sans", sans-serif;
       --serif: "Playfair Display", Georgia, serif;
     }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #0c0d0f;
-      --ink: #f4f5f7;
-      --muted: #a4a8af;
-      --line: #393c42;
-      --red: #ff806d;
-      --green: #a7d8b8;
-      --copy: #c3c6cc;
-    }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-    html[data-theme="dark"] body { text-shadow: 0 0 9px rgba(238,244,255,.16); }
+    body { text-shadow: 0 0 9px rgba(238,244,255,.16); }
     a { color: inherit; text-decoration: none; }
     .shell { width: min(1440px, 100% - 88px); margin-inline: auto; }
 
-    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-    .wordmark { font-size: 15px; font-weight: 700; }
-    .wordmark span { color: var(--red); }
-    .nav { display: flex; align-items: center; gap: 34px; font-size: 13px; }
-    .nav a { transition: color .2s ease; }
-    .nav a:hover { color: var(--red); }
-    .nav .active { border-bottom: 1px solid var(--red); padding-bottom: 5px; }
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    .theme-toggle:hover { border-color: var(--ink); box-shadow: 0 0 10px #ffffff20; }
-    .theme-icon { font-size: 13px; }
-    .availability { display: inline-flex; align-items: center; gap: 9px; font: 11px var(--mono); text-transform: uppercase; }
-    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6c9b68; }
-
-    .intro { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 50px; padding: 72px 0 54px; }
-    .eyebrow, .project-number, .project-meta, .small-label { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .eyebrow { margin: 0 0 18px; color: var(--red); }
-    h1 { max-width: 850px; margin: 0; font: 500 clamp(52px, 7vw, 96px)/.98 var(--serif); }
-    h1 em { color: var(--green); font-weight: 500; }
-    .intro p:last-child { max-width: 380px; justify-self: end; margin: 0 0 5px; color: var(--copy); font-size: 15px; line-height: 1.65; }
-
-    .project-list { border-top: 1px solid var(--line); }
-    .project {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      min-height: 520px;
-      border-bottom: 1px solid var(--line);
-    }
-    .project:nth-child(even) .project-visual { order: 2; }
-    .project:nth-child(even) .project-copy { order: 1; }
-    .project-visual {
-      position: relative;
-      min-width: 0;
-      min-height: 520px;
+    main { min-height: 100vh; display: grid; place-items: center; }
+    .home { width: 100%; display: grid; place-items: center; padding: 24px 0; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
       overflow: hidden;
-      display: grid;
-      place-items: center;
-      background: #e1ddd3;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    .project-visual--media { background: #171814; }
-    .project-visual video {
+
+    .sheets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 5vw, 48px);
+      width: min(520px, 100%);
+    }
+    .sheet {
+      display: block;
+      min-width: 0;
+      color: var(--muted);
+      transition: color .2s ease, transform .2s ease;
+    }
+    .sheet img {
       display: block;
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1;
       object-fit: contain;
-      background: #171814;
-      transform: scale(var(--scroll-scale, 1));
-      transform-origin: center;
-      will-change: transform;
+      background: var(--paper);
+      transition: filter .2s ease, transform .2s ease;
     }
-    .project:nth-child(1) .project-visual { background: linear-gradient(145deg, #172920 0%, #314d3e 62%, #a9a28c 62%, #a9a28c 100%); }
-    .project:nth-child(2) .project-visual { background: linear-gradient(135deg, #242726 0%, #242726 48%, #e34d32 48%, #f0b39d 100%); }
-    .project:nth-child(3) .project-visual { background: linear-gradient(150deg, #ddd6c7 0%, #b7aee0 45%, #242726 45%, #242726 100%); }
-    .project:nth-child(4) .project-visual { background: linear-gradient(145deg, #dcb5a7 0%, #eee9de 55%, #314d3e 55%, #314d3e 100%); }
-    .visual-mark {
-      width: min(68%, 520px);
-      aspect-ratio: 1.45;
-      border: 1px solid rgba(255,255,255,.62);
-      border-radius: 50%;
-      transform: rotate(-12deg);
-      box-shadow: 0 0 0 28px rgba(255,255,255,.08), 0 0 0 56px rgba(255,255,255,.05);
-    }
-    .visual-label {
-      position: absolute;
-      left: 28px;
-      bottom: 24px;
-      color: #fff;
-      font: 10px var(--mono);
-      letter-spacing: .08em;
+    .sheet-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      font: 9px var(--mono);
+      letter-spacing: .06em;
       text-transform: uppercase;
     }
-    .project:nth-child(3) .visual-label { color: #fff; }
-
-    .project-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(34px, 5vw, 72px);
+    .sheet-caption strong { font-weight: 400; }
+    .sheet-arrow { font-size: 18px; transition: transform .2s ease; }
+    .sheet:hover, .sheet:focus-visible { color: #fff; transform: translateY(-12px) scale(1.045) rotate(-1.5deg); }
+    .sheet:hover img { filter: brightness(1.12); transform: scale(1.035); }
+    .sheet:focus-visible img { filter: brightness(1.12); }
+    .sheet:active {
+      transform: scale(.9) rotate(1deg);
+      transition-duration: .12s;
     }
-    .project:nth-child(even) .project-copy { border-right: 1px solid var(--line); }
-    .project:nth-child(odd) .project-copy { border-left: 1px solid var(--line); }
-    .project-heading { max-width: 620px; }
-    .project-number { display: block; margin-bottom: 18px; color: var(--red); }
-    h2 { margin: 0 0 19px; font: 500 clamp(34px, 4vw, 55px)/1.02 var(--serif); }
-    .project-heading p { margin: 0; color: var(--copy); font-size: 15px; line-height: 1.7; }
-    .project-meta { color: var(--muted); line-height: 1.8; }
-    .project-meta strong { color: var(--ink); font-weight: 500; }
-    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 13px; color: var(--green); }
-    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #6c9b68; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); font-size: 12px; font-weight: 600; transition: background .2s ease, color .2s ease; }
-    .button:hover { background: var(--ink); color: var(--paper); }
-    .button.secondary { border-color: var(--line); color: var(--muted); }
-    .button.secondary:hover { border-color: var(--ink); color: var(--paper); }
-
-    .contact { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; padding: 50px 0; border-top: 1px solid var(--line); }
-    .contact h2 { margin: 0; font: 500 clamp(32px, 4vw, 48px)/1.05 var(--serif); }
-    .contact .eyebrow { margin-bottom: 12px; }
-    .contact-links { display: flex; flex-wrap: wrap; align-content: end; gap: 12px 26px; }
-    .contact-links a { padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 13px; transition: color .2s ease, border-color .2s ease; }
-    .contact-links a:hover { color: var(--red); border-color: var(--red); }
-    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; padding: 54px 0; border-top: 1px solid var(--line); }
-    .about h2 { margin: 0; font: 500 clamp(42px, 5.2vw, 66px)/1.05 var(--serif); }
-    .about h2 span { display: block; }
-    .about .eyebrow { margin-bottom: 12px; }
-    .about-copy p { margin: 0 0 16px; color: var(--copy); font-size: 14px; line-height: 1.75; }
-    .about-copy p:last-child { margin-bottom: 0; }
-
-    footer { display: flex; justify-content: space-between; gap: 22px; align-items: center; padding: 19px 0 26px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
-    footer a { color: var(--ink); }
+    .sheet:active img { filter: brightness(.88); }
+    .sheet:hover .sheet-arrow, .sheet:focus-visible .sheet-arrow { transform: translate(3px, -3px); }
+    .sheet:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
 
     @media (max-width: 900px) {
       .shell { width: calc(100% - 44px); }
-      .nav { gap: 18px; }
-      .availability { display: none; }
-      .intro { grid-template-columns: 1fr; gap: 20px; }
-      .intro p:last-child { justify-self: start; }
-      .project { grid-template-columns: minmax(0, 1fr); }
-      .project:nth-child(even) .project-visual, .project:nth-child(even) .project-copy,
-      .project:nth-child(odd) .project-visual, .project:nth-child(odd) .project-copy { order: initial; }
-      .project:nth-child(even) .project-copy, .project:nth-child(odd) .project-copy { border: 0; border-bottom: 1px solid var(--line); }
-      .project-visual { min-height: 380px; }
-      .about { grid-template-columns: 1fr; gap: 24px; }
-      .contact { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 560px) {
       .shell { width: calc(100% - 36px); }
-      .topbar { height: 64px; }
-      .nav { gap: 13px; font-size: 12px; }
-      .nav a:nth-child(2) { display: none; }
-      .theme-toggle { padding: 6px; }
-      .theme-label { display: none; }
-      .intro { padding: 48px 0 38px; }
-      h1 { font-size: clamp(48px, 15vw, 68px); }
-      .project-visual { min-height: 300px; }
-      .project-copy { padding: 28px 0 34px; }
-      footer { align-items: flex-start; flex-direction: column; }
+      .sheets { gap: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
-  <script>
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    if (savedTheme === "light" || savedTheme === "dark") {
-      document.documentElement.dataset.theme = savedTheme;
-    }
-  </script>
 </head>
 <body>
-  <header class="shell topbar">
-    <a class="wordmark" href="index.html">Shashank<span>.</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="home.html">Home</a>
-      <a href="#about">About</a>
-      <a class="active" href="index.html">Engineering projects</a>
-      <a href="video.html">Gallery</a>
-      <a href="#contact">Contact / Links</a>
-      <a class="availability" href="mailto:omnishashank@gmail.com">Available for projects</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
-        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
-      </button>
-    </nav>
-  </header>
-
   <main class="shell">
-    <section class="intro" aria-labelledby="project-page-title">
-      <div>
-        <p class="eyebrow">Selected engineering work</p>
-        <h1 id="project-page-title">Systems that see,<br><em>model &amp; transform.</em></h1>
-      </div>
-      <p>Computer vision, 3D visualization, generative AI and end-to-end experiments.</p>
-    </section>
-
-    <section class="project-list" aria-label="Engineering projects">
-      <article class="project">
-        <div class="project-visual project-visual--media" aria-hidden="true">
-          <video src="proj%20gifs/lunar%20gif.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="visual-label">Lunar mapping / CesiumJS</span>
-        </div>
-        <div class="project-copy">
-          <div class="project-heading">
-            <span class="project-number">01 / Lunar systems</span>
-            <h2>Lunar Ice Explorer &amp; Trajectory Planning</h2>
-            <p>An interactive Moon-centered visualization for lunar PSR targets, terrain assets, landing regions, and future radar and rover analysis workflows. The current prototype provides Cesium 3D mapping and target navigation.</p>
-          </div>
-          <div>
-            <div class="project-meta">
-              <strong>Stack</strong> — JavaScript, Vite, CesiumJS, Cesium ion<br>
-              <strong>Data</strong> — Lunar imagery, 3D Tiles, PSR and Artemis 3 regions<br>
-              <span class="status">Prototype implemented; research analysis in progress</span>
-            </div>
-            <div class="actions">
-              <a class="button" href="https://github.com/whoisshashank/lunar-" target="_blank" rel="noreferrer">View repository ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-visual" aria-hidden="true">
-          <div class="visual-mark"></div>
-          <span class="visual-label">Threat detection / YOLOv8</span>
-        </div>
-        <div class="project-copy">
-          <div class="project-heading">
-            <span class="project-number">02 / Computer vision</span>
-            <h2>InnovateX Threat Detection</h2>
-            <p>A YOLOv8-based visual threat detection project exploring automated recognition of potentially dangerous objects or events in image and video data.</p>
-          </div>
-          <div>
-            <div class="project-meta">
-              <strong>Stack</strong> — YOLOv8, Python, computer vision<br>
-              <strong>Focus</strong> — Real time detection and model inference<br>
-              <span class="status">Repository available</span>
-            </div>
-            <div class="actions">
-              <a class="button" href="https://github.com/whoisshashank/InnovateX-ThreatDetection" target="_blank" rel="noreferrer">View repository ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-visual project-visual--media" aria-hidden="true">
-          <video src="proj%20gifs/motion%20canvas%20gif.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="visual-label">Pose tracking / Motion art</span>
-        </div>
-        <div class="project-copy">
-          <div class="project-heading">
-            <span class="project-number">03 / Generative pipeline</span>
-            <h2>MotionCanvas</h2>
-            <p>Transforms human movement from video into long exposure style digital artwork. The pipeline segments a subject, estimates body joints, tracks trajectories, and renders them as abstract motion trails.</p>
-          </div>
-          <div>
-            <div class="project-meta">
-              <strong>Stack</strong> — Python, OpenCV, NumPy, MediaPipe<br>
-              <strong>Output</strong> — High-resolution motion artwork and export-ready trails<br>
-              <span class="status">Working MVP pipeline</span>
-            </div>
-            <div class="actions">
-              <a class="button" href="https://github.com/whoisshashank/MotionCanvas" target="_blank" rel="noreferrer">View repository ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-visual project-visual--media" aria-hidden="true">
-          <video src="proj%20gifs/style%20transfer%20gif.mov" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="visual-label">PyTorch / Neural style transfer</span>
-        </div>
-        <div class="project-copy">
-          <div class="project-heading">
-            <span class="project-number">04 / Deep learning</span>
-            <h2>Fast Neural Style Transfer</h2>
-            <p>A from-scratch PyTorch implementation of fast neural style transfer, with a training pipeline for learning a feed forward model that can apply an artistic style to images.</p>
-          </div>
-          <div>
-            <div class="project-meta">
-              <strong>Stack</strong> — Python, PyTorch<br>
-              <strong>Focus</strong> — From-scratch model training and image synthesis<br>
-              <span class="status">Training experiment repository</span>
-            </div>
-            <div class="actions">
-              <a class="button" href="https://github.com/whoisshashank/style_transfer" target="_blank" rel="noreferrer">View repository ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-heading">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2 id="about-heading"><span>Making</span><span>the</span><span>abstract</span><span>tangible.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>With an interest in artificial intelligence, computer vision, and spatial computing, I try to explore the intersection of emerging technologies and real-world applications. My work spans 3D reconstruction, Gaussian Splatting, 4D scene understanding, and interactive geospatial visualization.</p>
-        <p>Through projects like Lunar Ice Explorer, MotionCanvas, and experiments with the π⁴ foundation model, I aim at investigating how machines can perceive, reconstruct, and interpret the visual and physical world.</p>
-        <p>Working with technologies such as Python, JavaScript, CesiumJS, OpenCV, and machine learning frameworks, I try to explore new approaches to visual intelligence, motion understanding, and immersive 3D environments.</p>
-        <p>Alongside my technical projects, I am particularly interested in the application of AI in scientific research.</p>
-        <p>Driven by curiosity and experimentation, my approach revolves around learning through building, exploring emerging technologies, and turning ideas into working systems.</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <div>
-        <p class="eyebrow">Stay in touch</p>
-        <h2 id="contact-heading">Find me<br><em>elsewhere.</em></h2>
-      </div>
-      <nav class="contact-links" aria-label="Contact and social profiles">
-        <a href="mailto:omnishashank@gmail.com">Email ↗</a>
-        <a href="https://github.com/whoisshashank" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/shashank-srivastava-b94511332/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://x.com/omnishashank" target="_blank" rel="noreferrer">Twitter / X ↗</a>
-        <a href="https://www.instagram.com/shaeshenk/" target="_blank" rel="noreferrer">Instagram ↗</a>
+    <section class="home" aria-labelledby="home-title">
+      <h1 id="home-title" class="visually-hidden">Shashank Srivastava portfolio</h1>
+      <nav class="sheets" aria-label="Portfolio pages">
+        <a class="sheet" href="projects.html" aria-label="Open engineering projects">
+          <img src="iamges%20for%20home/Grunge%20textures%20(61).jpg.jpeg" alt="">
+          <span class="sheet-caption"><strong>Projects</strong><span class="sheet-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="sheet" href="video.html" aria-label="Open the video gallery">
+          <img src="iamges%20for%20home/Grunge%20textures%20(56).jpg.jpeg" alt="">
+          <span class="sheet-caption"><strong>Gallery</strong><span class="sheet-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="sheet" href="projects.html#about" aria-label="Open about">
+          <img src="iamges%20for%20home/Grunge%20textures%20(60).jpg.jpeg" alt="">
+          <span class="sheet-caption"><strong>About</strong><span class="sheet-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="sheet" href="projects.html#contact" aria-label="Open contact and links">
+          <img src="iamges%20for%20home/Grunge%20textures%20(49).jpg.jpeg" alt="">
+          <span class="sheet-caption"><strong>Contact</strong><span class="sheet-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </nav>
     </section>
   </main>
 
-  <footer class="shell">
-    <span>© 2026 Shashank Srivastava</span>
-    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top ↑</a>
-  </footer>
-  <script>
-    const projectVideos = document.querySelectorAll(".project-visual--media video");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const zoomRange = 0.6;
-    const zoomSensitivity = 0.65;
-    let zoomUpdatePending = false;
-
-    function updateProjectVideoZoom() {
-      const viewportCenter = window.innerHeight / 2;
-      const maxDistance = Math.max(viewportCenter, 1);
-
-      projectVideos.forEach((video) => {
-        const bounds = video.getBoundingClientRect();
-        const videoCenter = bounds.top + bounds.height / 2;
-        const edgeProgress = Math.min(Math.abs(videoCenter - viewportCenter) / maxDistance, 1);
-        const scale = 1 + (reducedMotion.matches ? 0 : zoomRange * Math.pow(edgeProgress, zoomSensitivity));
-        video.style.setProperty("--scroll-scale", scale.toFixed(3));
-      });
-
-      zoomUpdatePending = false;
-    }
-
-    function scheduleProjectVideoZoom() {
-      if (zoomUpdatePending) return;
-      zoomUpdatePending = true;
-      requestAnimationFrame(updateProjectVideoZoom);
-    }
-
-    window.addEventListener("scroll", scheduleProjectVideoZoom, { passive: true });
-    window.addEventListener("resize", scheduleProjectVideoZoom);
-    scheduleProjectVideoZoom();
-  </script>
-  <script>
-    const themeToggle = document.querySelector("#theme-toggle");
-    const themeIcon = themeToggle.querySelector(".theme-icon");
-    const themeLabel = themeToggle.querySelector(".theme-label");
-
-    function updateThemeToggle() {
-      const isDark = document.documentElement.dataset.theme === "dark";
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-      themeIcon.textContent = isDark ? "☾" : "☀";
-      themeLabel.textContent = isDark ? "Dark" : "Light";
-      document.querySelector('meta[name="theme-color"]').content = isDark ? "#0c0d0f" : "#f4f0e8";
-    }
-
-    themeToggle.addEventListener("click", () => {
-      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem("portfolio-theme", theme);
-      updateThemeToggle();
-    });
-    updateThemeToggle();
-  </script>
 </body>
 </html>
