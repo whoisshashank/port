@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,14 +18,26 @@
       --line: #d8d3c9;
       --red: #e34d32;
       --green: #314d3e;
+      --copy: #55564f;
       --mono: "DM Mono", monospace;
       --sans: "DM Sans", sans-serif;
       --serif: "Playfair Display", Georgia, serif;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #0c0d0f;
+      --ink: #f4f5f7;
+      --muted: #a4a8af;
+      --line: #393c42;
+      --red: #ff806d;
+      --green: #a7d8b8;
+      --copy: #c3c6cc;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    html[data-theme="dark"] body { text-shadow: 0 0 9px rgba(238,244,255,.16); }
     a { color: inherit; text-decoration: none; }
     .shell { width: min(1440px, 100% - 88px); margin-inline: auto; }
 
@@ -36,6 +48,21 @@
     .nav a { transition: color .2s ease; }
     .nav a:hover { color: var(--red); }
     .nav .active { border-bottom: 1px solid var(--red); padding-bottom: 5px; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--ink); box-shadow: 0 0 10px #ffffff20; }
+    .theme-icon { font-size: 13px; }
     .availability { display: inline-flex; align-items: center; gap: 9px; font: 11px var(--mono); text-transform: uppercase; }
     .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6c9b68; }
 
@@ -44,7 +71,7 @@
     .eyebrow { margin: 0 0 18px; color: var(--red); }
     h1 { max-width: 850px; margin: 0; font: 500 clamp(52px, 7vw, 96px)/.98 var(--serif); }
     h1 em { color: var(--green); font-weight: 500; }
-    .intro p:last-child { max-width: 380px; justify-self: end; margin: 0 0 5px; color: #55564f; font-size: 15px; line-height: 1.65; }
+    .intro p:last-child { max-width: 380px; justify-self: end; margin: 0 0 5px; color: var(--copy); font-size: 15px; line-height: 1.65; }
 
     .project-list { border-top: 1px solid var(--line); }
     .project {
@@ -109,7 +136,7 @@
     .project-heading { max-width: 620px; }
     .project-number { display: block; margin-bottom: 18px; color: var(--red); }
     h2 { margin: 0 0 19px; font: 500 clamp(34px, 4vw, 55px)/1.02 var(--serif); }
-    .project-heading p { margin: 0; color: #55564f; font-size: 15px; line-height: 1.7; }
+    .project-heading p { margin: 0; color: var(--copy); font-size: 15px; line-height: 1.7; }
     .project-meta { color: var(--muted); line-height: 1.8; }
     .project-meta strong { color: var(--ink); font-weight: 500; }
     .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 13px; color: var(--green); }
@@ -130,7 +157,7 @@
     .about h2 { margin: 0; font: 500 clamp(42px, 5.2vw, 66px)/1.05 var(--serif); }
     .about h2 span { display: block; }
     .about .eyebrow { margin-bottom: 12px; }
-    .about-copy p { margin: 0 0 16px; color: #55564f; font-size: 14px; line-height: 1.75; }
+    .about-copy p { margin: 0 0 16px; color: var(--copy); font-size: 14px; line-height: 1.75; }
     .about-copy p:last-child { margin-bottom: 0; }
 
     footer { display: flex; justify-content: space-between; gap: 22px; align-items: center; padding: 19px 0 26px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
@@ -155,6 +182,8 @@
       .topbar { height: 64px; }
       .nav { gap: 13px; font-size: 12px; }
       .nav a:nth-child(2) { display: none; }
+      .theme-toggle { padding: 6px; }
+      .theme-label { display: none; }
       .intro { padding: 48px 0 38px; }
       h1 { font-size: clamp(48px, 15vw, 68px); }
       .project-visual { min-height: 300px; }
@@ -162,16 +191,26 @@
       footer { align-items: flex-start; flex-direction: column; }
     }
   </style>
+  <script>
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  </script>
 </head>
 <body>
   <header class="shell topbar">
     <a class="wordmark" href="index.html">Shashank<span>.</span></a>
     <nav class="nav" aria-label="Main navigation">
+      <a href="home.html">Home</a>
       <a href="#about">About</a>
       <a class="active" href="index.html">Engineering projects</a>
       <a href="video.html">Gallery</a>
       <a href="#contact">Contact / Links</a>
       <a class="availability" href="mailto:omnishashank@gmail.com">Available for projects</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+      </button>
     </nav>
   </header>
 
@@ -346,6 +385,28 @@
     window.addEventListener("scroll", scheduleProjectVideoZoom, { passive: true });
     window.addEventListener("resize", scheduleProjectVideoZoom);
     scheduleProjectVideoZoom();
+  </script>
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeIcon = themeToggle.querySelector(".theme-icon");
+    const themeLabel = themeToggle.querySelector(".theme-label");
+
+    function updateThemeToggle() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+      themeIcon.textContent = isDark ? "☾" : "☀";
+      themeLabel.textContent = isDark ? "Dark" : "Light";
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#0c0d0f" : "#f4f0e8";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("portfolio-theme", theme);
+      updateThemeToggle();
+    });
+    updateThemeToggle();
   </script>
 </body>
 </html>
