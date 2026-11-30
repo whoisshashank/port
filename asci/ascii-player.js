@@ -13,6 +13,9 @@
       return;
     }
 
+    const fadeDuration = Number(player.dataset.loopFade) || 0;
+    const baseOpacity = Number.parseFloat(window.getComputedStyle(player).opacity);
+    const cycleDuration = animation.interval * animation.frames.length;
     const storageKey = "ascii-video-start:" + player.dataset.asciiVideo;
     let startTime;
     try {
@@ -30,6 +33,11 @@
     function renderCurrentFrame() {
       const elapsed = Math.max(0, Date.now() - startTime);
       const frameIndex = Math.floor(elapsed / animation.interval) % animation.frames.length;
+      if (fadeDuration > 0 && cycleDuration > fadeDuration * 2) {
+        const cyclePosition = elapsed % cycleDuration;
+        const fadeFactor = Math.min(1, cyclePosition / fadeDuration, (cycleDuration - cyclePosition) / fadeDuration);
+        player.style.opacity = String(baseOpacity * fadeFactor);
+      }
       if (frameIndex !== lastFrameIndex) {
         player.textContent = animation.frames[frameIndex];
         lastFrameIndex = frameIndex;

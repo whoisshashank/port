@@ -65,12 +65,14 @@
       pointer-events: none;
       text-shadow: none;
       user-select: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
     }
     .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
     .wordmark { display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0; }
     .wordmark-name { font-size: 15px; font-weight: 700; }
     .wordmark-name span { color: var(--red); }
-    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(1px, .14vw, 2px)/1 var(--mono); white-space: pre; opacity: .9; }
+    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(1px, .14vw, 2px)/1 var(--mono); white-space: pre; opacity: .9; transition: opacity .08s linear; }
     .nav { display: flex; gap: 34px; align-items: center; font-size: 13px; }
     .nav a { transition: color .2s ease; }
     .nav .active { border-bottom: 1px solid var(--red); padding-bottom: 5px; }
@@ -217,7 +219,7 @@
   <pre class="ascii-background" data-ascii-video="all-the-time" aria-hidden="true"></pre>
   <header class="shell topbar">
     <a class="wordmark" href="index.html" aria-label="Shashank Srivastava home">
-      <pre class="ascii-logo" data-ascii-video="logo1" aria-hidden="true"></pre>
+      <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
       <span class="wordmark-name">Shashank<span>.</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">

@@ -45,12 +45,14 @@
       pointer-events: none;
       text-shadow: none;
       user-select: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
     }
     .home-topbar { height: 76px; display: flex; align-items: center; }
     .home-wordmark { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
     .home-wordmark > span { color: var(--ink); }
     .home-wordmark > span span { color: var(--red); }
-    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(1px, .14vw, 2px)/1 var(--mono); white-space: pre; opacity: .9; }
+    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(1px, .14vw, 2px)/1 var(--mono); white-space: pre; opacity: .9; transition: opacity .08s linear; }
     main { min-height: calc(100vh - 76px); display: grid; place-items: center; }
     .home { width: 100%; display: grid; place-items: center; padding: 24px 0; }
     .visually-hidden {
@@ -124,7 +126,7 @@
   <pre class="ascii-background" data-ascii-video="all-the-time" aria-hidden="true"></pre>
   <header class="shell home-topbar">
     <a class="home-wordmark" href="index.html" aria-label="Shashank Srivastava home">
-      <pre class="ascii-logo" data-ascii-video="logo1" aria-hidden="true"></pre>
+      <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
       <span>Shashank<span>.</span></span>
     </a>
   </header>
