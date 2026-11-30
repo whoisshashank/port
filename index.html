@@ -29,27 +29,11 @@
     a { color: inherit; text-decoration: none; }
     .shell { position: relative; z-index: 1; width: min(1440px, 100% - 88px); margin-inline: auto; }
 
-    .ascii-background {
-      position: fixed;
-      inset: 50% auto auto 50%;
-      z-index: 0;
-      max-width: 100vw;
-      max-height: 100vh;
-      margin: 0;
-      overflow: hidden;
-      transform: translate(-50%, -50%);
-      color: var(--muted);
-      font: clamp(4px, .65vw, 10px)/1.04 var(--mono);
-      white-space: pre;
-      opacity: .06;
-      pointer-events: none;
-      user-select: none;
-    }
     .home-topbar { height: 76px; display: flex; align-items: center; }
     .home-wordmark { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
     .home-wordmark > span { color: var(--ink); }
     .home-wordmark > span span { color: var(--red); }
-    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: 2px/1 var(--mono); white-space: pre; opacity: .62; }
+    .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(1px, .14vw, 2px)/1 var(--mono); white-space: pre; opacity: .9; }
     main { min-height: calc(100vh - 76px); display: grid; place-items: center; }
     .home { width: 100%; display: grid; place-items: center; padding: 24px 0; }
     .visually-hidden {
@@ -120,7 +104,6 @@
   </style>
 </head>
 <body>
-  <pre class="ascii-background" data-ascii-video="all-the-time" aria-hidden="true"></pre>
   <header class="shell home-topbar">
     <a class="home-wordmark" href="index.html" aria-label="Shashank Srivastava home">
       <pre class="ascii-logo" data-ascii-video="logo1" aria-hidden="true"></pre>
@@ -151,8 +134,7 @@
     </section>
   </main>
 
-  <script src="assci-art/generated/logo1.js"></script>
-  <script src="assci-art/generated/all-the-time.js"></script>
-  <script src="assci-art/ascii-player.js"></script>
+  <script src="asci/generated/logo1.js"></script>
+  <script src="asci/ascii-player.js"></script>
 </body>
 </html>
