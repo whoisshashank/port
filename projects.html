@@ -123,17 +123,8 @@
       will-change: transform;
     }
     .project:nth-child(1) .project-visual { background: linear-gradient(145deg, #172920 0%, #314d3e 62%, #a9a28c 62%, #a9a28c 100%); }
-    .project:nth-child(2) .project-visual { background: linear-gradient(135deg, #242726 0%, #242726 48%, #e34d32 48%, #f0b39d 100%); }
     .project:nth-child(3) .project-visual { background: linear-gradient(150deg, #ddd6c7 0%, #b7aee0 45%, #242726 45%, #242726 100%); }
     .project:nth-child(4) .project-visual { background: linear-gradient(145deg, #dcb5a7 0%, #eee9de 55%, #314d3e 55%, #314d3e 100%); }
-    .visual-mark {
-      width: min(68%, 520px);
-      aspect-ratio: 1.45;
-      border: 1px solid rgba(255,255,255,.62);
-      border-radius: 50%;
-      transform: rotate(-12deg);
-      box-shadow: 0 0 0 28px rgba(255,255,255,.08), 0 0 0 56px rgba(255,255,255,.05);
-    }
     .visual-label {
       position: absolute;
       left: 28px;
@@ -274,8 +265,8 @@
       </article>
 
       <article class="project">
-        <div class="project-visual" aria-hidden="true">
-          <div class="visual-mark"></div>
+        <div class="project-visual project-visual--media" aria-hidden="true">
+          <video src="proj%20gifs/threate%20detection.mp4" autoplay muted loop playsinline preload="metadata"></video>
           <span class="visual-label">Threat detection / YOLOv8</span>
         </div>
         <div class="project-copy">
@@ -382,7 +373,7 @@
   <script>
     const projectVideos = document.querySelectorAll(".project-visual--media video");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const zoomRange = 0.6;
+    const zoomRange = 0.12;
     const zoomSensitivity = 0.65;
     let zoomUpdatePending = false;
 
