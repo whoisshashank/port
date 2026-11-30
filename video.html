@@ -49,24 +49,18 @@
     button { cursor: pointer; }
     a { text-decoration: none; }
     .shell { position: relative; z-index: 1; width: min(1440px, 100% - 88px); margin-inline: auto; }
-    .ascii-background {
+    .ripple-background {
       position: fixed;
-      inset: 50% auto auto 50%;
-      z-index: 0;
-      max-width: 100vw;
-      max-height: 100vh;
-      margin: 0;
-      overflow: hidden;
-      transform: translate(-50%, -50%);
-      color: var(--muted);
-      font: clamp(4px, 1vw, 14px)/1 var(--mono);
-      white-space: pre;
-      opacity: .08;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: .16;
       pointer-events: none;
-      text-shadow: none;
-      user-select: none;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
-      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      mix-blend-mode: difference;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
     }
     .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
     .wordmark { display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0; }
@@ -216,18 +210,18 @@
   </script>
 </head>
 <body>
-  <pre class="ascii-background" data-ascii-video="all-the-time" aria-hidden="true"></pre>
+  <canvas class="ripple-background" aria-hidden="true"></canvas>
   <header class="shell topbar">
-    <a class="wordmark" href="index.html" aria-label="Shashank Srivastava home">
+    <a class="wordmark" href="index.html" aria-label="shaesehnk Srivastava home">
       <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
-      <span class="wordmark-name">Shashank<span>.</span></span>
+      <span class="wordmark-name">shaesehnk<span>.</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="projects.html#about">About</a>
       <a href="projects.html">Engineering projects</a>
       <a class="active" href="video.html" aria-current="page">Gallery</a>
-      <a href="projects.html#contact">Contact / Links</a>
+      <a href="projects.html#contact">Contact</a>
       <a class="availability" href="mailto:omnishashank@gmail.com">Available for projects</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
         <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
@@ -436,5 +430,6 @@
   <script src="asci/generated/all-the-time.js"></script>
   <script src="asci/generated/logo1.js"></script>
   <script src="asci/ascii-player.js"></script>
+  <script src="ripple-background.js"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <title>Shashank Srivastava</title>
-  <meta name="description" content="Computer vision, 3D systems and moving-image work by Shashank Srivastava.">
+  <title>shaesehnk Srivastava</title>
+  <meta name="description" content="Computer vision, 3D systems and moving-image work by shaesehnk Srivastava.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,24 +29,18 @@
     a { color: inherit; text-decoration: none; }
     .shell { position: relative; z-index: 1; width: min(1440px, 100% - 88px); margin-inline: auto; }
 
-    .ascii-background {
+    .ripple-background {
       position: fixed;
-      inset: 50% auto auto 50%;
-      z-index: 0;
-      max-width: 100vw;
-      max-height: 100vh;
-      margin: 0;
-      overflow: hidden;
-      transform: translate(-50%, -50%);
-      color: var(--muted);
-      font: clamp(4px, 1vw, 14px)/1 var(--mono);
-      white-space: pre;
-      opacity: .08;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: .16;
       pointer-events: none;
-      text-shadow: none;
-      user-select: none;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
-      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      mix-blend-mode: difference;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
     }
     .home-topbar { height: 76px; display: flex; align-items: center; }
     .home-wordmark { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
@@ -123,16 +117,16 @@
   </style>
 </head>
 <body>
-  <pre class="ascii-background" data-ascii-video="all-the-time" aria-hidden="true"></pre>
+  <canvas class="ripple-background" aria-hidden="true"></canvas>
   <header class="shell home-topbar">
-    <a class="home-wordmark" href="index.html" aria-label="Shashank Srivastava home">
+    <a class="home-wordmark" href="index.html" aria-label="shaesehnk Srivastava home">
       <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
-      <span>Shashank<span>.</span></span>
+      <span>shaesehnk<span>.</span></span>
     </a>
   </header>
   <main class="shell">
     <section class="home" aria-labelledby="home-title">
-      <h1 id="home-title" class="visually-hidden">Shashank Srivastava portfolio</h1>
+      <h1 id="home-title" class="visually-hidden">shaesehnk Srivastava portfolio</h1>
       <nav class="sheets" aria-label="Portfolio pages">
         <a class="sheet" href="projects.html" aria-label="Open engineering projects">
           <img src="iamges%20for%20home/Grunge%20textures%20(61).jpg.jpeg" alt="">
@@ -157,5 +151,6 @@
   <script src="asci/generated/all-the-time.js"></script>
   <script src="asci/generated/logo1.js"></script>
   <script src="asci/ascii-player.js"></script>
+  <script src="ripple-background.js"></script>
 </body>
 </html>
