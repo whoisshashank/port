@@ -85,7 +85,7 @@ def convert_frame_to_ascii(frame, width=80, bright_only=False, threshold=140):
     return ascii_frame
 
 
-def export_web_video(video_path, output_path, width=64, sample_fps=15, threshold=140):
+def export_web_video(video_path, output_path, width=64, sample_fps=15, threshold=140, video_name=None):
     video_path = resolve_video_path(video_path)
     if not os.path.exists(video_path):
         raise FileNotFoundError(f"Video file not found: {video_path}")
@@ -121,7 +121,7 @@ def export_web_video(video_path, output_path, width=64, sample_fps=15, threshold
     if not frames:
         raise RuntimeError(f"No video frames were generated from: {video_path}")
 
-    video_name = os.path.splitext(os.path.basename(video_path))[0]
+    video_name = video_name or os.path.splitext(os.path.basename(video_path))[0]
     poster_frame = max(range(len(frames)), key=lambda index: frames[index].count("#") + frames[index].count("%") + frames[index].count("@"))
     animation = {
         "interval": stride / video_fps * 1000,
@@ -193,15 +193,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Render video frames as ASCII art.")
     parser.add_argument("--export-web", metavar="VIDEO", help="Export bright-pixel ASCII frames for a web animation.")
     parser.add_argument("--output", help="Output JavaScript file used with --export-web.")
+    parser.add_argument("--name", help="Animation key for the web player.")
     parser.add_argument("--width", type=int, default=64, help="ASCII frame width (default: 64).")
     parser.add_argument("--sample-fps", type=float, default=15, help="Web animation sample rate (default: 15).")
     parser.add_argument("--threshold", type=int, default=140, help="Minimum brightness for web ASCII pixels (default: 140).")
     args = parser.parse_args()
 
     if args.export_web:
-        video_name = os.path.splitext(os.path.basename(args.export_web))[0]
+        video_name = args.name or os.path.splitext(os.path.basename(args.export_web))[0]
         output_path = args.output or os.path.join(os.path.dirname(os.path.abspath(__file__)), "generated", video_name + ".js")
-        export_web_video(args.export_web, output_path, args.width, args.sample_fps, args.threshold)
+        export_web_video(args.export_web, output_path, args.width, args.sample_fps, args.threshold, video_name)
     else:
         video_path = input("Enter the path to the video file: ").strip()
 
