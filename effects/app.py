@@ -1,19 +1,21 @@
-import os
+﻿import os
+import subprocess
+import sys
 import threading
 import uuid
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import Flask, jsonify, request, send_file
 from werkzeug.utils import secure_filename
 
-from effect_processor import process_video
 
-
-BASE_DIR = str(Path(__file__).resolve().parent)
-UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
-OUTPUT_DIR = os.path.join(BASE_DIR, "renders")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+BASE_DIR = Path(__file__).resolve().parent
+SCRIPT_PATH = BASE_DIR / "import cv2.py"
+UPLOAD_DIR = BASE_DIR / "uploads"
+OUTPUT_DIR = BASE_DIR / "renders"
+UPLOAD_DIR.mkdir(exist_ok=True)
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
@@ -22,33 +24,44 @@ jobs = {}
 jobs_lock = threading.Lock()
 
 
-@app.route("/")
-def index():
-    return render_template("index.html")
+@app.after_request
+def allow_live_server_origin(response):
+    origin = request.headers.get("Origin")
+    if origin:
+        parsed_origin = urlsplit(origin)
+        if parsed_origin.scheme == "http" and parsed_origin.hostname in {
+            "localhost",
+            "127.0.0.1",
+        }:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+            response.vary.add("Origin")
+    return response
 
 
-@app.route("/upload", methods=["POST"])
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify({"error": "Choose a video smaller than 500 MB."}), 413
+
+
+@app.route("/api/upload", methods=["POST"])
 def upload():
     video = request.files.get("video")
     if not video or not video.filename:
         return jsonify({"error": "Please select a video."}), 400
 
-    job_id = uuid.uuid4().hex
     filename = secure_filename(video.filename)
     if not filename:
-        filename = "input.mp4"
+        return jsonify({"error": "The video filename is not valid."}), 400
 
-    input_path = os.path.join(UPLOAD_DIR, f"{job_id}_{filename}")
-    output_path = os.path.join(OUTPUT_DIR, f"{job_id}.mp4")
+    job_id = uuid.uuid4().hex
+    input_path = UPLOAD_DIR / f"{job_id}_{filename}"
+    output_path = OUTPUT_DIR / f"{job_id}.mp4"
     video.save(input_path)
 
     with jobs_lock:
-        jobs[job_id] = {
-            "status": "queued",
-            "progress": 0,
-            "error": None,
-            "output": None,
-        }
+        jobs[job_id] = {"status": "queued", "error": None, "output": None}
 
     thread = threading.Thread(
         target=render_job,
@@ -60,58 +73,76 @@ def upload():
 
 
 def render_job(job_id, input_path, output_path):
-    def update_progress(frame_index, total_frames):
-        percent = 100 * frame_index / total_frames if total_frames else 0
-        with jobs_lock:
-            jobs[job_id]["status"] = "processing"
-            jobs[job_id]["progress"] = round(percent, 1)
+    with jobs_lock:
+        jobs[job_id]["status"] = "processing"
 
     try:
-        process_video(input_path, output_path, update_progress)
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT_PATH)],
+            input=f"{input_path}\n{output_path}\n",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            cwd=BASE_DIR,
+        )
+        if result.returncode:
+            lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+            detail = lines[-1] if lines else "The video renderer failed."
+            if "Error:" in detail:
+                detail = detail[detail.rfind("Error:") + len("Error:"):].strip()
+            raise RuntimeError(detail)
+        if not output_path.is_file():
+            raise RuntimeError("The renderer finished without producing a video.")
+
         with jobs_lock:
             jobs[job_id]["status"] = "complete"
-            jobs[job_id]["progress"] = 100
-            jobs[job_id]["output"] = output_path
+            jobs[job_id]["output"] = str(output_path)
     except Exception as error:
         with jobs_lock:
             jobs[job_id]["status"] = "error"
             jobs[job_id]["error"] = str(error)
     finally:
-        if os.path.exists(input_path):
+        if input_path.exists():
             os.remove(input_path)
 
 
-@app.route("/status/<job_id>")
+@app.route("/api/status/<job_id>")
 def status(job_id):
     with jobs_lock:
         job = jobs.get(job_id)
         if not job:
             return jsonify({"error": "Job not found."}), 404
-        return jsonify(job)
+        return jsonify({"status": job["status"], "error": job["error"]})
 
 
-@app.route("/download/<job_id>")
-def download(job_id):
+def completed_output(job_id):
     with jobs_lock:
         job = jobs.get(job_id)
-    if not job or job["status"] != "complete":
+        if not job or job["status"] != "complete":
+            return None
+        return job["output"]
+
+
+@app.route("/api/preview/<job_id>")
+def preview(job_id):
+    output_path = completed_output(job_id)
+    if not output_path:
+        return jsonify({"error": "The rendered video is not ready."}), 404
+    return send_file(output_path, mimetype="video/mp4")
+
+
+@app.route("/api/download/<job_id>")
+def download(job_id):
+    output_path = completed_output(job_id)
+    if not output_path:
         return jsonify({"error": "The rendered video is not ready."}), 404
     return send_file(
-        job["output"],
+        output_path,
         mimetype="video/mp4",
         as_attachment=True,
-        download_name="cube-effect.mp4",
+        download_name="underscored-render.mp4",
     )
 
 
-@app.route("/preview/<job_id>")
-def preview(job_id):
-    with jobs_lock:
-        job = jobs.get(job_id)
-    if not job or job["status"] != "complete":
-        return jsonify({"error": "The rendered video is not ready."}), 404
-    return send_file(job["output"], mimetype="video/mp4")
-
-
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000)
