@@ -3,22 +3,13 @@ import threading
 import uuid
 from pathlib import Path
 
-from flask import (
-    Flask,
-    abort,
-    jsonify,
-    render_template,
-    request,
-    send_file,
-    send_from_directory,
-)
+from flask import Flask, jsonify, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
 from effect_processor import process_video
 
 
 BASE_DIR = str(Path(__file__).resolve().parent)
-PORTFOLIO_DIR = str(Path(BASE_DIR).parent)
 UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 OUTPUT_DIR = os.path.join(BASE_DIR, "renders")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -33,35 +24,7 @@ jobs_lock = threading.Lock()
 
 @app.route("/")
 def index():
-    return send_from_directory(PORTFOLIO_DIR, "index.html")
-
-
-@app.route("/effects")
-@app.route("/effects/")
-def effects():
     return render_template("index.html")
-
-
-@app.route("/<path:filename>")
-def portfolio_file(filename):
-    path = Path(filename)
-    if path.parts == (filename,):
-        if filename not in {"home.html", "projects.html", "video.html", "ripple-background.js"}:
-            abort(404)
-    else:
-        asset_types = {
-            "asci": {".js", ".mp4", ".mov"},
-            "iamges for home": {".jpg", ".jpeg", ".png"},
-            "works": {".mp4", ".mov", ".gif", ".jpg", ".jpeg", ".png"},
-            "proj gifs": {".mp4", ".mov", ".gif"},
-        }
-        asset_dir = path.parts[0]
-        allowed_types = asset_types.get(asset_dir)
-        if asset_dir == "effects" and len(path.parts) >= 3 and path.parts[1] == "logos":
-            allowed_types = {".png", ".jpg", ".jpeg"}
-        if not allowed_types or path.suffix.lower() not in allowed_types:
-            abort(404)
-    return send_from_directory(PORTFOLIO_DIR, filename)
 
 
 @app.route("/upload", methods=["POST"])

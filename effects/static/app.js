@@ -9,14 +9,6 @@ const statusText = document.querySelector("#status-text");
 const result = document.querySelector("#result");
 const preview = document.querySelector("#preview");
 const downloadButton = document.querySelector("#download-button");
-const backLink = document.querySelector(".back-link");
-
-backLink.addEventListener("click", (event) => {
-  if (window.history.length > 1) {
-    event.preventDefault();
-    window.history.back();
-  }
-});
 
 input.addEventListener("change", () => {
   if (input.files.length) {
