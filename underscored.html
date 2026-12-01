@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Underscored &mdash; shaesehnk Srivastava</title>
+  <meta name="description" content="Create an audio-reactive video with the underscored effect.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="effects/static/underscored.css">
+</head>
+<body>
+  <canvas class="ripple-background" aria-hidden="true"></canvas>
+  <header class="shell topbar">
+    <a class="wordmark" href="index.html" aria-label="shaesehnk Srivastava home">
+      <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
+      <span>shaesehnk<span>.</span></span>
+    </a>
+    <a class="back-link" href="index.html">&larr; Portfolio</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">Video effect studio</p>
+      <h1>underscored</h1>
+      <p class="subtitle">Turn your video into an audio-reactive, color-sampled cube render.</p>
+    </section>
+
+    <section class="editor" aria-label="Video renderer">
+      <label class="upload" id="drop-zone" for="video-input">
+        <input id="video-input" type="file" accept="video/*">
+        <span class="upload-icon" aria-hidden="true">+</span>
+        <strong id="file-name">Choose or drop a video</strong>
+        <small>MP4, MOV, AVI, MKV, or WEBM</small>
+      </label>
+
+      <button id="render-button" type="button" disabled>Render video</button>
+      <p id="status-text" class="status" role="status" aria-live="polite">Select a video to begin.</p>
+      <p class="server-note">Rendering runs locally. Start <code>.venv\Scripts\python.exe effects\app.py</code> in a terminal.</p>
+
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div class="progress-track"><div class="progress-bar"></div></div>
+        <span>Rendering can take a few minutes. Keep this page open.</span>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <video id="preview" controls playsinline></video>
+        <a id="download-button" class="download-button" href="#">Download rendered video</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="asci/generated/logo1.js"></script>
+  <script src="asci/ascii-player.js"></script>
+  <script src="ripple-background.js"></script>
+  <script src="effects/static/underscored.js"></script>
+</body>
+</html>
