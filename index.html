@@ -42,10 +42,14 @@
       -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
       mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, .72) 72%, transparent 100%);
     }
-    .home-topbar { height: 76px; display: flex; align-items: center; }
+    .home-topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .home-wordmark { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
     .home-wordmark > span { color: var(--ink); }
     .home-wordmark > span span { color: var(--red); }
+    .effects-link { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: color .2s ease, border-color .2s ease, transform .2s ease; }
+    .effects-link img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+    .effects-link:hover, .effects-link:focus-visible { color: var(--ink); border-color: var(--ink); transform: translateY(-2px); }
+    .effects-link:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
     .ascii-logo { flex: none; margin: 0; overflow: hidden; color: var(--ink); font: clamp(.5px, .07vw, 1px)/1 var(--mono); white-space: pre; opacity: .9; transition: opacity .08s linear; }
     main { min-height: calc(100vh - 76px); display: grid; place-items: center; }
     .home { width: 100%; display: grid; place-items: center; padding: 24px 0; }
@@ -122,6 +126,10 @@
     <a class="home-wordmark" href="index.html" aria-label="shaesehnk Srivastava home">
       <pre class="ascii-logo" data-ascii-video="logo1" data-loop-fade="500" aria-hidden="true"></pre>
       <span>shaesehnk<span>.</span></span>
+    </a>
+    <a class="effects-link" href="http://127.0.0.1:5000/" aria-label="Open underscored">
+      <img src="effects/logos/New%20Project%2016%20%5B9E901A9%5D.png" alt="">
+      <span>underscored</span>
     </a>
   </header>
   <main class="shell">
