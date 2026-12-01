@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:5000/api";
+const API_BASE = window.UNDERSCORED_API_BASE;
 const input = document.querySelector("#video-input");
 const dropZone = document.querySelector("#drop-zone");
 const fileName = document.querySelector("#file-name");
@@ -82,7 +82,7 @@ renderButton.addEventListener("click", async () => {
   } catch (error) {
     progressWrap.hidden = true;
     statusText.textContent = error instanceof TypeError
-      ? "Could not reach the local renderer. Start .venv\\Scripts\\python.exe effects\\app.py and retry."
+      ? "Renderer unavailable. It may be starting up; wait a minute and retry."
       : error.message;
     renderButton.disabled = false;
   }

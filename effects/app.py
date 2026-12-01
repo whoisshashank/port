@@ -4,7 +4,6 @@ import sys
 import threading
 import uuid
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from flask import Flask, jsonify, request, send_file
 from werkzeug.utils import secure_filename
@@ -14,6 +13,14 @@ BASE_DIR = Path(__file__).resolve().parent
 SCRIPT_PATH = BASE_DIR / "import cv2.py"
 UPLOAD_DIR = BASE_DIR / "uploads"
 OUTPUT_DIR = BASE_DIR / "renders"
+ALLOWED_ORIGINS = {
+    origin.strip()
+    for origin in os.environ.get(
+        "PORTFOLIO_ORIGINS",
+        "http://localhost:5500,http://127.0.0.1:5500",
+    ).split(",")
+    if origin.strip()
+}
 UPLOAD_DIR.mkdir(exist_ok=True)
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -22,22 +29,23 @@ app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
 
 jobs = {}
 jobs_lock = threading.Lock()
+render_slot = threading.Lock()
 
 
 @app.after_request
 def allow_live_server_origin(response):
     origin = request.headers.get("Origin")
-    if origin:
-        parsed_origin = urlsplit(origin)
-        if parsed_origin.scheme == "http" and parsed_origin.hostname in {
-            "localhost",
-            "127.0.0.1",
-        }:
-            response.headers["Access-Control-Allow-Origin"] = origin
-            response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
-            response.vary.add("Origin")
+    if origin in ALLOWED_ORIGINS:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        response.vary.add("Origin")
     return response
+
+
+@app.route("/api/health")
+def health():
+    return jsonify({"status": "ok"})
 
 
 @app.errorhandler(413)
@@ -55,20 +63,29 @@ def upload():
     if not filename:
         return jsonify({"error": "The video filename is not valid."}), 400
 
+    if not render_slot.acquire(blocking=False):
+        return jsonify({"error": "A video is already rendering. Please try again later."}), 429
+
     job_id = uuid.uuid4().hex
     input_path = UPLOAD_DIR / f"{job_id}_{filename}"
     output_path = OUTPUT_DIR / f"{job_id}.mp4"
-    video.save(input_path)
 
-    with jobs_lock:
-        jobs[job_id] = {"status": "queued", "error": None, "output": None}
+    try:
+        video.save(input_path)
+        with jobs_lock:
+            jobs[job_id] = {"status": "queued", "error": None, "output": None}
 
-    thread = threading.Thread(
-        target=render_job,
-        args=(job_id, input_path, output_path),
-        daemon=True,
-    )
-    thread.start()
+        thread = threading.Thread(
+            target=render_job,
+            args=(job_id, input_path, output_path),
+            daemon=True,
+        )
+        thread.start()
+    except Exception:
+        if input_path.exists():
+            os.remove(input_path)
+        render_slot.release()
+        raise
     return jsonify({"job_id": job_id})
 
 
@@ -102,8 +119,11 @@ def render_job(job_id, input_path, output_path):
             jobs[job_id]["status"] = "error"
             jobs[job_id]["error"] = str(error)
     finally:
-        if input_path.exists():
-            os.remove(input_path)
+        try:
+            if input_path.exists():
+                os.remove(input_path)
+        finally:
+            render_slot.release()
 
 
 @app.route("/api/status/<job_id>")
@@ -145,4 +165,7 @@ def download(job_id):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(
+        host="127.0.0.1",
+        port=int(os.environ.get("PORT", "5000")),
+    )

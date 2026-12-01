@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+uploads/
+renders/
+*.mp4
+*.mov

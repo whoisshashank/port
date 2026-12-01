@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: whoisshashank-port-underscored-api
+    runtime: docker
+    plan: free
+    dockerContext: ./effects
+    dockerfilePath: ./effects/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORTFOLIO_ORIGINS
+        value: https://whoisshashank.github.io

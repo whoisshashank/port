@@ -101,13 +101,12 @@ def extract_frame_palette(frame, color_count=8):
         | (quantized[:, 1].astype(np.uint32) << 8)
         | (quantized[:, 2].astype(np.uint32) << 16)
     )
-    counts = np.bincount(keys)
+    unique_keys, counts = np.unique(keys, return_counts=True)
     dominant_keys = np.argsort(counts)[::-1]
 
     palette = []
-    for key in dominant_keys:
-        if counts[key] == 0:
-            continue
+    for index in dominant_keys:
+        key = unique_keys[index]
         color = (
             int(key & 255),
             int((key >> 8) & 255),
